@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LinguaMap helps people explore places and understand navigation in a language they know. Navigate without language barriers.">
+<meta name="keywords" content="LinguaMap, Philippines, navigation, Filipino languages, Tagalog, map">
+<meta name="robots" content="index, follow">
+<title>LinguaMap | Navigate Without Language Barriers</title>
+<style>
+:root{--navy:#06266c;--blue:#075bd5;--sky:#eaf5ff;--gold:#ffc629;--ink:#142342;--muted:#61718d;--white:#fff;--line:#dce8f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f9ff}
+header{height:76px;background:linear-gradient(100deg,#061e59,#0754ba);color:white;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #00194a35}
+.nav{max-width:1200px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-size:25px;font-weight:900;letter-spacing:-1px;white-space:nowrap}
+.brandmark{width:42px;height:42px;border-radius:50% 50% 50% 8px;display:grid;place-items:center;background:linear-gradient(145deg,#fff 0 35%,#0b55d4 36% 68%,#ed3434 69%);border:3px solid white;color:#ffd34d;font-size:21px;transform:rotate(-10deg)}
+.brand span em{font-style:normal;color:#ffd23e}
+nav{display:flex;gap:24px}nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:700;opacity:.95}nav a:hover{text-decoration:underline;color:#ffdc68}
+.nav-actions{display:flex;align-items:center;gap:10px}
+select{border:1px solid #b8d2ff;border-radius:30px;background:#073b91;color:white;padding:10px 13px;font-weight:700}
+.btn{border:0;border-radius:999px;padding:14px 26px;background:linear-gradient(110deg,#0877ff,#063eae);color:white;font-weight:900;font-size:17px;cursor:pointer;text-decoration:none;box-shadow:0 7px 18px #075bd544;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn.gold{background:linear-gradient(110deg,#ffe16b,#ffb900);color:#092766}
+main{min-height:70vh}
+.hero{min-height:620px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(120deg,#0878d9,#55c3f7 55%,#e8f8ff)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05276c55,#05276c18),url('assets/linguamap-homepage-art.png') center 48%/cover no-repeat;opacity:.94}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#001c5820,#001b5830)}
+.hero-content{position:relative;z-index:1;width:min(900px,92%);padding:60px 20px;color:white;text-shadow:0 2px 10px #001b5866}
+.hero h1{font-size:clamp(45px,7vw,82px);line-height:1;margin:0 0 17px;font-weight:1000;letter-spacing:-3px}
+.hero h1 span{color:#ffda43}
+.tagline{font-size:clamp(18px,2.4vw,27px);font-weight:800;margin:0 auto 32px}
+.hero .btn{font-size:22px;padding:17px 52px;border:3px solid #fff;box-shadow:0 0 0 5px #ffca36,0 12px 28px #001b5866}
+.page{display:none}.page.active{display:block}
+.section{max-width:1100px;margin:auto;padding:66px 22px}
+.section-head{text-align:center;max-width:760px;margin:0 auto 32px}
+h2{color:var(--navy);font-size:clamp(28px,4vw,40px);margin:0 0 13px}
+.section-head p,.copy{color:var(--muted);line-height:1.75;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 25px #09265d0c}
+.card .ico{font-size:30px}.card h3{color:var(--navy);margin:13px 0 8px}.card p{color:var(--muted);line-height:1.6;margin:0;font-size:14px}
+.language-screen{min-height:calc(100vh - 76px);padding:55px 20px;background:linear-gradient(135deg,#dff1ff,#f8fbff 55%,#fff2cf);display:flex;align-items:center;justify-content:center}
+.language-panel{width:min(900px,100%);background:#fff;border:5px solid #fff;border-radius:30px;padding:38px;box-shadow:0 22px 65px #08275c25;text-align:center;position:relative}
+.language-panel:before{content:"";position:absolute;inset:7px;border:2px solid #e0edff;border-radius:23px;pointer-events:none}
+.language-panel>*{position:relative}
+.language-panel h1{font-size:clamp(30px,5vw,45px);color:var(--navy);margin:0 0 8px}
+.language-panel .sub{color:var(--muted);margin:0 0 25px}
+.language-search-wrap{max-width:520px;margin:20px auto 10px}.language-search-wrap input{width:100%;border:2px solid #d8e7fb;border-radius:14px;padding:14px 16px;font-size:16px;outline:none}.language-search-wrap input:focus{border-color:#0965db}.lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;max-height:390px;overflow-y:auto;padding:5px}
+.lang-option{border:2px solid #d8e7fb;background:#f7fbff;border-radius:13px;padding:13px 9px;font-size:14px;font-weight:800;color:#12336f;cursor:pointer;transition:.15s}
+.lang-option:hover,.lang-option.selected{background:#e5f1ff;border-color:#0965db;box-shadow:0 0 0 3px #0b68d51a;transform:translateY(-2px)}
+.lang-option small{display:block;font-size:12px;font-weight:500;color:#71809a;margin-top:4px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.note{font-size:13px;color:#6c7b92;margin-top:15px}
+.about-hero{background:linear-gradient(120deg,#08266a,#0875d7);color:white;padding:55px 22px;text-align:center}
+.about-hero h1{font-size:clamp(35px,5vw,54px);margin:0 0 12px}
+.about-hero p{max-width:780px;margin:auto;line-height:1.7;color:#e5f1ff;font-size:17px}
+.about-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.about-box{background:white;border:1px solid var(--line);padding:28px;border-radius:22px}
+.pill-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.pill{background:#e8f2ff;color:#0a4eac;border-radius:30px;padding:9px 13px;font-size:13px;font-weight:800}
+footer{background:#061f5a;color:#dceaff;text-align:center;padding:25px 18px;font-size:13px}
+.back{background:#e9f2ff;color:#0b4eaa;box-shadow:none}
+@media(max-width:760px){.lang-grid{grid-template-columns:repeat(2,1fr);max-height:440px}header{height:auto}.nav{padding:12px 15px;flex-wrap:wrap}.brand{font-size:21px}nav{order:3;width:100%;justify-content:center;gap:20px;padding:7px 0 3px}.nav-actions{margin-left:auto}.hero{min-height:590px}.hero:before{background-position:center}.cards{grid-template-columns:1fr}.about-layout{grid-template-columns:1fr}.language-panel{padding:28px 18px}.lang-grid{grid-template-columns:repeat(2,1fr)}}
+
+.map-screen{min-height:calc(100vh - 76px);padding:34px 18px 45px;background:linear-gradient(135deg,#e4f3ff,#fff)}
+.map-wrap{max-width:1180px;margin:auto;background:#fff;border:1px solid #dce8f7;border-radius:24px;padding:25px;box-shadow:0 14px 40px #08275c18}
+.map-wrap h1{text-align:center;color:var(--navy);font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.map-sub{text-align:center;color:var(--muted);margin:0 0 22px;line-height:1.6}
+.destination-form{display:flex;gap:10px;max-width:850px;margin:0 auto 14px;position:relative}
+.destination-form input{flex:1;min-width:0;border:2px solid #d8e7fb;border-radius:13px;padding:15px 16px;font-size:16px}
+.destination-form input:focus{outline:none;border-color:#0965db}
+.suggestions{position:absolute;left:0;right:130px;top:56px;background:white;border:1px solid #d8e7fb;border-radius:12px;box-shadow:0 12px 24px #08275c22;z-index:1000;overflow:hidden}
+.suggestion{display:block;width:100%;text-align:left;border:0;background:white;padding:12px 15px;cursor:pointer;color:#19335e}
+.suggestion:hover{background:#edf5ff}
+.map-tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0 16px}
+.map-tools button{border:1px solid #cfe0f6;border-radius:10px;background:#f3f8ff;color:#0b4eaa;padding:10px 14px;font-weight:700;cursor:pointer}
+#map{height:480px;border-radius:18px;border:1px solid #d8e7fb;z-index:1}
+.map-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.map-info{background:#f6faff;border:1px solid #dce8f7;border-radius:15px;padding:16px;color:#344766;line-height:1.6}
+.map-info h3{margin:0 0 8px;color:#0a347e}
+#directionsList{margin:0;padding-left:22px;max-height:190px;overflow:auto}
+#mapStatus{font-size:14px;color:#526783;margin:8px 0 0}
+@media(max-width:760px){.destination-form{flex-direction:column}.suggestions{right:0;top:56px}.map-bottom{grid-template-columns:1fr}#map{height:390px}.map-wrap{padding:17px}}
+
+/* Enhanced destination details */
+.place-panel{margin-top:18px;border:1px solid #dce8f7;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 28px #08275c12}
+.place-panel h2{margin:0;padding:16px 18px;color:#092d72;font-size:21px}
+.place-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.85fr);gap:18px;padding:0 18px 18px;align-items:start}
+.place-hero img{width:100%;height:220px;object-fit:cover;border-radius:15px;background:#edf4ff}
+.place-copy{color:#425571;line-height:1.6}.place-copy strong{color:#102e65}.photo-credit{display:block;margin-top:-10px;color:#718096;font-size:11px;line-height:1.4}
+.distance-summary{margin:0 18px 14px;padding:14px 16px;border-radius:14px;background:#eaf3ff;border:1px solid #cfe0f6;color:#12366f;line-height:1.55}.distance-summary strong{font-size:20px;display:block}.travel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px 18px}
+.travel-card{background:linear-gradient(145deg,#f1f6ff,#fff);border:1px solid #dce8f7;border-radius:14px;padding:13px;text-align:center;color:#193a70}
+.travel-card .icon{font-size:25px;display:block;margin-bottom:5px}.travel-card b{display:block;font-size:17px}.travel-card small{color:#64748b}
+.nearby-list{padding:0 18px 18px;display:flex;flex-wrap:wrap;gap:8px}.nearby-chip{background:#eef5ff;border:1px solid #d6e6fc;border-radius:20px;padding:8px 11px;color:#26456e;font-size:13px}
+.place-note{padding:0 18px 16px;color:#718096;font-size:12px}
+@media(max-width:700px){.place-hero{grid-template-columns:1fr}.place-hero img{height:190px}.travel-grid{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const mapLabels = {
+ tl:{title:"Saan mo gustong pumunta?",subtitle:"I-search ang destinasyon sa Pilipinas. Gagamitin ang lokasyon ng iyong device para maipakita ang ruta.",placeholder:"Ilagay ang lugar o destinasyon...",search:"Hanapin",locate:"📍 Gamitin ang kasalukuyan kong lokasyon",reset:"I-reset ang mapa",ready:"Handa nang maghanap ng destinasyon.",destination:"Napiling destinasyon",directions:"Mga direksyon",empty:"Wala pang napipiling lugar.",first:"Maghanap muna ng destinasyon.",changeLang:"← Palitan ang wika",home:"Bumalik sa Home",locating:"Kinukuha ang iyong lokasyon…",locationDenied:"Hindi nakuha ang lokasyon. Payagan ang location access sa browser at subukan muli.",searching:"Hinahanap ang lugar…",notFound:"Walang nahanap. Subukan ang ibang pangalan ng lugar.",route:"Ipinapakita ang ruta mula sa iyong kasalukuyang lokasyon.",noRoute:"Hindi makuha ang ruta. Ipinakita ang lokasyon ng destinasyon.",permission:"Payagan ang location access upang makuha ang direksyon mula sa kinaroroonan mo.",distance:"Distansya",duration:"Tinatayang oras"},
+ ceb:{title:"Asa ka gustong moadto?",subtitle:"Pangitaa ang destinasyon sa Pilipinas. Gamiton ang lokasyon sa imong device aron ipakita ang ruta.",placeholder:"Isulat ang lugar o destinasyon…",search:"Pangitaa",locate:"📍 Gamita ang akong kasamtangang lokasyon",reset:"I-reset ang mapa",ready:"Andam na mangita og destinasyon.",destination:"Napiling destinasyon",directions:"Mga direksyon",empty:"Wala pay napiling lugar.",first:"Pangitaa una ang destinasyon.",changeLang:"← Usba ang pinulongan",home:"Balik sa Home",locating:"Gikuha ang imong lokasyon…",locationDenied:"Dili makuha ang lokasyon. Tugoti ang location access ug sulayi pag-usab.",searching:"Gipangita ang lugar…",notFound:"Walay nakit-an. Sulayi ang laing ngalan.",route:"Gipakita ang ruta gikan sa imong lokasyon.",noRoute:"Dili makuha ang ruta. Gipakita ang destinasyon.",permission:"Tugoti ang location access aron makuha ang direksyon gikan sa imong nahimutangan.",distance:"Distansya",duration:"Gibanabanang oras"},
+ ilo:{title:"Sadino ti kayatmo a papanan?",subtitle:"Birukem ti papanan idiay Pilipinas. Usaren ti lokasion ti device mo tapno maipakita ti ruta.",placeholder:"Isurat ti lugar wenno papanan…",search:"Biruken",locate:"📍 Usaren ti agdama a lokasionko",reset:"I-reset ti mapa",ready:"Nakaisagana a mangbiruk ti papanan.",destination:"Napili a papanan",directions:"Dagiti direksion",empty:"Awan pay napili a lugar.",first:"Birukem pay laeng ti papanan.",changeLang:"← Sukatan ti pagsasao",home:"Agsubli iti Home",locating:"Alaen ti lokasionmo…",locationDenied:"Saan a naala ti lokasion. Palubosan ti location access ket subliam.",searching:"Birbiroken ti lugar…",notFound:"Awan nasarakan. Padasem ti sabali a nagan.",route:"Ipakita ti ruta manipud iti lokasionmo.",noRoute:"Saan a naala ti ruta. Naipakita ti papanan.",permission:"Palubosan ti location access tapno maala ti direksion manipud iti ayanmo.",distance:"Kaaday",duration:"Mapattapat a tiempo"},
+ hil:{title:"Diin ka gusto magkadto?",subtitle:"Pangitaa ang destinasyon sa Pilipinas. Gamiton ang lokasyon sang imo device agod ipakita ang ruta.",placeholder:"Isulat ang lugar ukon destinasyon…",search:"Pangitaa",locate:"📍 Gamiton ang akon kasamtangan nga lokasyon",reset:"I-reset ang mapa",ready:"Handa na mangita sang destinasyon.",destination:"Napilian nga destinasyon",directions:"Mga direksyon",empty:"Wala pa sang napilian nga lugar.",first:"Pangitaa anay ang destinasyon.",changeLang:"← Ilisan ang lengguwahe",home:"Balik sa Home",locating:"Gina-kuha ang imo lokasyon…",locationDenied:"Wala makuha ang lokasyon. Tuguti ang location access kag liwat.",searching:"Ginapangita ang lugar…",notFound:"Wala may nakita. Sulayi ang lain nga ngalan.",route:"Ginapakita ang ruta halin sa imo lokasyon.",noRoute:"Indi makuha ang ruta. Ginpakita ang destinasyon.",permission:"Tuguti ang location access agod makuha ang direksyon halin sa imo lugar.",distance:"Distansya",duration:"Ginabanabana nga oras"},
+ war:{title:"Hain ka karuyag kumadto?",subtitle:"Pamilnga an destinasyon ha Pilipinas. Gagamiton an lokasyon han imo device basi ipakita an ruta.",placeholder:"Isurat an lugar o destinasyon…",search:"Pamilnga",locate:"📍 Gamiton an akon yana nga lokasyon",reset:"I-reset an mapa",ready:"Andam na pamiling hin destinasyon.",destination:"Napili nga destinasyon",directions:"Mga direksyon",empty:"Waray pa napipili nga lugar.",first:"Pamilnga anay an destinasyon.",changeLang:"← Ilisi an pinulongan",home:"Balik ha Home",locating:"Kinukuha an imo lokasyon…",locationDenied:"Waray makuha an lokasyon. Tuguti an location access ngan utrohi.",searching:"Ginbibiling an lugar…",notFound:"Waray nakit-an. Sulayi an iba nga ngaran.",route:"Iginpapakita an ruta tikang ha imo lokasyon.",noRoute:"Diri makuha an ruta. Iginpakita an destinasyon.",permission:"Tuguti an location access basi makuha an direksyon tikang ha imo lugar.",distance:"Distansya",duration:"Ginbabanabana nga oras"},
+ pag:{title:"Sarin so labay mon papanan?",subtitle:"Saliksiken so destinasyon ed Pilipinas. Usaren so lokasyon na device mo pian ipanengneng so dalan.",placeholder:"Iyasolat so lugar o destinasyon…",search:"Saliksiken",locate:"📍 Usaren so agdama a lokasyon ko",reset:"I-reset so mapa",ready:"Nakaredy la a man-saliksik na destinasyon.",destination:"Napili a destinasyon",directions:"Saray dalan",empty:"Awan ni napili a lugar.",first:"Saliksiken ni so destinasyon.",changeLang:"← Balbaliwan so salita",home:"Onsemper ed Home",locating:"Kukuanen so lokasyon mo…",locationDenied:"Agko naala so lokasyon. Ipalubos so location access tan subli.",searching:"Saliksiken so lugar…",notFound:"Awan nasumpongan. Subliwan so ngaran na lugar.",route:"Ipanengneng so dalan manipud ed lokasyon mo.",noRoute:"Agko naala so dalan. Ipanengneng so destinasyon.",permission:"Ipalubos so location access pian maala so dalan manipud ed ayan mo.",distance:"Kaawatan",duration:"Tinatantiya a oras"},
+ bcl:{title:"Saín ka gustong magkadto?",subtitle:"Hanapon an destinasyon sa Pilipinas. Gagamiton an lokasyon kan saimong device tanganing ipahiling an ruta.",placeholder:"I-type an lugar o destinasyon…",search:"Hanapon",locate:"📍 Gamiton an presenteng lokasyon ko",reset:"I-reset an mapa",ready:"Andam nang maghanap nin destinasyon.",destination:"Napiling destinasyon",directions:"Mga direksyon",empty:"Mayong napipiling lugar.",first:"Hanapon nguna an destinasyon.",changeLang:"← Ilisi an tataramon",home:"Balik sa Home",locating:"Kinukuha an lokasyon mo…",locationDenied:"Dai nakuha an lokasyon. Tuguti an location access asin subli.",searching:"Hinahanap an lugar…",notFound:"Mayong nahanap. Sulayi an ibang ngaran.",route:"Ipinapahiling an ruta hali sa lokasyon mo.",noRoute:"Dai nakuha an ruta. Ipinahiling an destinasyon.",permission:"Tuguti an location access tanganing makua an direksyon hali sa lokasyon mo.",distance:"Distansya",duration:"Tinatayang oras"},
+ mrw:{title:"Antona a lugar so kabayaan niyo adtoan?",subtitle:"Pangitaa so lugar sa Pilipinas. Gagamiton so lokasyon na device niyo para ipakita so dalan.",placeholder:"I-type so lugar o destinasyon…",search:"Pangitaa",locate:"📍 Gamiton so lokasyon ko ngina",reset:"I-reset so mapa",ready:"Andam na pangitaa so destinasyon.",destination:"Napili a destinasyon",directions:"Mga direksyon",empty:"Walay napili a lugar.",first:"Pangitaa muna so destinasyon.",changeLang:"← Ilisi so basa",home:"Balik sa Home",locating:"Kukuaon so lokasyon niyo…",locationDenied:"Di makua so lokasyon. Tuguti so location access ago subli.",searching:"Pangitaa so lugar…",notFound:"Walay nakita. Sulayi so lain a ngaran.",route:"Ipakita so dalan gikan sa lokasyon niyo.",noRoute:"Di makua so dalan. Ipakita so destinasyon.",permission:"Tuguti so location access para makua so direksyon gikan sa lugar niyo.",distance:"Distansya",duration:"Tinatayang oras"},
+ tsg:{title:"Ha diin kaw magkadto?",subtitle:"Pangitaa an destinasyon ha Pilipinas. Gamiton an lokasyon ha device mu para ipakita an ruta.",placeholder:"I-type an lugar o destinasyon…",search:"Pangitaa",locate:"📍 Gamiton an lokasyon ku yana",reset:"I-reset an mapa",ready:"Andam na mangita hin destinasyon.",destination:"Napili nga destinasyon",directions:"Mga direksyon",empty:"Walay napili nga lugar.",first:"Pangitaa anay an destinasyon.",changeLang:"← Ilisi an bahasa",home:"Balik ha Home",locating:"Kinukuha an lokasyon mu…",locationDenied:"Waray makuha an lokasyon. Tuguti an location access ngan sulayi liwat.",searching:"Ginapangita an lugar…",notFound:"Waray nakita. Sulayi an lain nga ngaran.",route:"Ipinapakita an ruta tikang ha lokasyon mu.",noRoute:"Diri makuha an ruta. Ipinakita an destinasyon.",permission:"Tuguti an location access basi makuha an direksyon tikang ha imo lugar.",distance:"Distansya",duration:"Gibanabanang oras"},
+ pam:{title:"Nokarin ya buri mung papan?",subtitle:"Makasumpung destinasyon king Pilipinas. Gagamityan ing lokasyon ning device mu ban ipakit ing ruta.",placeholder:"Isulat ing lugar o destinasyon…",search:"Makasumpung",locate:"📍 Gamitin ing kasalukuyang lokasyon ku",reset:"I-reset ing mapa",ready:"Handa nang makasumpung destinasyon.",destination:"Piniling destinasyon",directions:"Deng direksyun",empty:"E pa atin piniling lugar.",first:"Makasumpung ne muna ing destinasyon.",changeLang:"← Palitan ing amanu",home:"Muli king Home",locating:"Kukuanan ya ing lokasyon mu…",locationDenied:"E nakua ing lokasyon. Payagan ing location access at subukan uli.",searching:"Makasumpung ya ing lugar…",notFound:"E atin nasumpungan. Subukan ing aliwang lagyu.",route:"Ipakit ya ing ruta manibat king lokasyon mu.",noRoute:"E nakua ing ruta. Ipakit ya ing destinasyon.",permission:"Payagan ing location access ban makua ing direksyun manibat king lokasyon mu.",distance:"Distansya",duration:"Tinatayang oras"},
+ en:{title:"Where would you like to go?",subtitle:"Search for a destination in the Philippines. Your device location can be used to show the route.",placeholder:"Enter a place or destination…",search:"Search",locate:"📍 Use my current location",reset:"Reset map",ready:"Ready to search for a destination.",destination:"Selected destination",directions:"Directions",empty:"No destination selected yet.",first:"Search for a destination first.",changeLang:"← Change language",home:"Back to Home",locating:"Getting your location…",locationDenied:"Could not get your location. Allow location access in your browser and try again.",searching:"Searching for the place…",notFound:"No results found. Try another place name.",route:"Showing route from your current location.",noRoute:"Could not get a route. The destination is shown on the map.",permission:"Allow location access to get directions from your current location.",distance:"Distance",duration:"Estimated time"}
+};
+let mapInstance=null, destinationMarker=null, userMarker=null, routeLayer=null, currentDestination=null, currentPosition=null, mapInitialized=false;
+let searchDebounce=null;
+let placeInfoRequestId=0;
+function LText(key){return (mapLabels[currentLanguage]||mapLabels.en)[key]||mapLabels.en[key]||key;}
+function updateMapLanguage(){
+ document.querySelectorAll('[data-map]').forEach(el=>{const k=el.getAttribute('data-map');el.textContent=LText(k);});
+ const input=document.getElementById('destinationInput');if(input)input.placeholder=LText('placeholder');
+ const status=document.getElementById('mapStatus');if(status&&!currentDestination)status.textContent=LText('ready');
+}
+function continueToSearch(){setLanguage(chosenLanguage);showPage('search');updateMapLanguage();setTimeout(initMap,120);}
+function initMap(){
+ if(mapInitialized)return;
+ if(!window.L){document.getElementById('mapStatus').textContent='Map library could not load. Please check your internet connection.';return;}
+ mapInstance=L.map('map').setView([12.8797,121.7740],6);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(mapInstance);
+ mapInitialized=true;setTimeout(()=>mapInstance.invalidateSize(),150);
+}
+function resetMap(){
+ if(!mapInitialized)return;
+ if(destinationMarker)mapInstance.removeLayer(destinationMarker);
+ if(userMarker)mapInstance.removeLayer(userMarker);
+ if(routeLayer)mapInstance.removeLayer(routeLayer);
+ destinationMarker=userMarker=routeLayer=currentDestination=currentPosition=null;
+ document.getElementById('destinationDetails').textContent=LText('empty');
+ document.getElementById('directionsList').innerHTML='<li>'+LText('first')+'</li>';
+ document.getElementById('mapStatus').textContent=LText('ready');
+ mapInstance.setView([12.8797,121.7740],6);
+}
+async function searchDestination(event){
+ if(event)event.preventDefault();
+ const query=document.getElementById('destinationInput').value.trim();
+ if(!query){document.getElementById('mapStatus').textContent=LText('notFound');return;}
+ document.getElementById('mapStatus').textContent=LText('searching');
+ const url='https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=ph&limit=6&q='+encodeURIComponent(query);
+ try{
+  const response=await fetch(url,{headers:{'Accept-Language':currentLanguage==='en'?'en':'en'}});
+  if(!response.ok)throw new Error('Search service unavailable');
+  const results=await response.json();
+  if(!results.length){document.getElementById('mapStatus').textContent=LText('notFound');return;}
+  if(results.length===1){chooseDestination(results[0]);return;}
+  const box=document.getElementById('destinationSuggestions');box.innerHTML='';box.hidden=false;
+  results.forEach(item=>{const b=document.createElement('button');b.className='suggestion';b.type='button';b.textContent=item.display_name;b.onclick=()=>{box.hidden=true;chooseDestination(item);};box.appendChild(b);});
+ }catch(err){document.getElementById('mapStatus').textContent='Search is unavailable. Check your internet connection and try again.';}
+}
+function chooseDestination(item){
+ currentDestination={lat:Number(item.lat),lon:Number(item.lon),name:item.display_name};
+ document.getElementById('destinationDetails').textContent=item.display_name;
+ const distanceSummary=document.getElementById('distanceSummary');if(distanceSummary)distanceSummary.innerHTML='📍 Kinukuha ang layo mula sa kasalukuyan mong lokasyon…';
+ loadPlaceInformation(item);
+ if(destinationMarker)mapInstance.removeLayer(destinationMarker);
+ destinationMarker=L.marker([currentDestination.lat,currentDestination.lon]).addTo(mapInstance).bindPopup(item.display_name).openPopup();
+ mapInstance.setView([currentDestination.lat,currentDestination.lon],14);
+ document.getElementById('directionsList').innerHTML='<li>'+LText('permission')+'</li>';
+ document.getElementById('mapStatus').textContent=LText('permission');
+ locateMe(true);
+}
+function locateMe(autoRoute=false){
+ if(!navigator.geolocation){document.getElementById('mapStatus').textContent=LText('locationDenied');return;}
+ document.getElementById('mapStatus').textContent=LText('locating');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  currentPosition={lat:pos.coords.latitude,lon:pos.coords.longitude};
+  if(userMarker)mapInstance.removeLayer(userMarker);
+  userMarker=L.circleMarker([currentPosition.lat,currentPosition.lon],{radius:9,color:'#fff',weight:3,fillColor:'#0877ff',fillOpacity:1}).addTo(mapInstance).bindPopup('You are here');
+  if(currentDestination){
+    const straightKm=calculateDistanceKm(currentPosition.lat,currentPosition.lon,currentDestination.lat,currentDestination.lon);
+    const distanceSummary=document.getElementById('distanceSummary');
+    if(distanceSummary)distanceSummary.innerHTML=`<strong>${straightKm.toFixed(2)} km</strong> Tuwid na layo mula sa lokasyon mo papunta sa ${escapeHTML(currentDestination.name.split(',')[0])}. Kinukuha ang aktuwal na ruta…`;
+    drawRoute();
+  } else mapInstance.setView([currentPosition.lat,currentPosition.lon],14);
+ },()=>{document.getElementById('mapStatus').textContent='Hindi makuha ang lokasyon. Payagan ang Location permission sa browser o pindutin muli ang Gamitin ang kasalukuyang lokasyon.';document.getElementById('travelGrid').innerHTML='<p class="route-hint">I-on ang Location/GPS permission para makita ang distansya at ruta mula sa iyo.</p>';const ds=document.getElementById('distanceSummary');if(ds)ds.textContent='Hindi makuha ang lokasyon mo. Payagan ang Location sa Chrome at subukan muli.';},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+async function drawRoute(){
+ if(!currentPosition||!currentDestination)return;
+ const url=`https://router.project-osrm.org/route/v1/driving/${currentPosition.lon},${currentPosition.lat};${currentDestination.lon},${currentDestination.lat}?overview=full&geometries=geojson&steps=true`;
+ try{
+  const r=await fetch(url);if(!r.ok)throw new Error('No route');
+  const data=await r.json();if(data.code!=='Ok'||!data.routes.length)throw new Error('No route');
+  const route=data.routes[0];
+  if(routeLayer)mapInstance.removeLayer(routeLayer);
+  routeLayer=L.geoJSON(route.geometry,{style:{color:'#075bd5',weight:6,opacity:.88}}).addTo(mapInstance);
+  mapInstance.fitBounds(routeLayer.getBounds(),{padding:[35,35]});
+  const km=(route.distance/1000).toFixed(1),mins=Math.round(route.duration/60);
+  document.getElementById('destinationDetails').innerHTML=`<strong>${escapeHTML(currentDestination.name)}</strong><br>Ruta sa kalsada: ${km} km · Tinatayang oras: ${mins} min`;
+  const directKm=calculateDistanceKm(currentPosition.lat,currentPosition.lon,currentDestination.lat,currentDestination.lon);
+  const distanceSummary=document.getElementById('distanceSummary');
+  if(distanceSummary)distanceSummary.innerHTML=`<strong>${directKm.toFixed(2)} km</strong> Tuwid na layo mula sa iyo · <b>${km} km</b> ang tinatayang ruta sa kalsada.`;
+  updateTravelCards(Number(km),mins);
+  const steps=route.legs[0].steps||[];
+  document.getElementById('directionsList').innerHTML=steps.length?steps.map(s=>`<li>${escapeHTML((s.maneuver.instruction||s.name||'Continue').replace(/<[^>]*>/g,''))}</li>`).join(''):'<li>'+LText('route')+'</li>';
+  document.getElementById('mapStatus').textContent=LText('route');
+ }catch(e){
+  document.getElementById('mapStatus').textContent=LText('noRoute');
+  document.getElementById('directionsList').innerHTML='<li>'+LText('noRoute')+'</li>';
+ }
+}
+async function loadPlaceInformation(item){
+ const requestId=++placeInfoRequestId; // Ignore slower photo/info requests from earlier searches.
+ const panel=document.getElementById('placePanel');
+ if(!panel)return;
+ panel.hidden=false;
+
+ const shortName=(item.name||item.display_name.split(',')[0]||'Selected place').trim();
+ const fullPlaceName=item.display_name||shortName;
+ const photo=document.getElementById('placePhoto');
+ const credit=document.getElementById('placePhotoCredit');
+ const description=document.getElementById('placeDescription');
+
+ document.getElementById('placeName').textContent=shortName;
+ document.getElementById('placeAddress').textContent=fullPlaceName;
+ description.textContent='Searching for verified place information…';
+ photo.src='https://placehold.co/900x500/eaf2ff/244477?text='+encodeURIComponent('Photo unavailable: '+shortName);
+ photo.alt='No photo is currently available for '+shortName;
+ credit.textContent='Looking for a photo source…';
+ document.getElementById('travelGrid').innerHTML=['🚶|Walking','🚗|Car','🛺|Tricycle','🚲|Bicycle'].map(x=>{
+   const a=x.split('|');
+   return `<div class="travel-card"><span class="icon">${a[0]}</span><small>${a[1]}</small><b>Gamitin ang kasalukuyang lokasyon para makuha ang ruta</b></div>`;
+ }).join('');
+ document.getElementById('nearbyList').textContent='Loading nearby places…';
+
+ // Use the Wikipedia REST summary for a concise description and (when available) its lead image.
+ let wikiFound=false;
+ try{
+   const isSanJoseMindoro=/san\s+jose/i.test(shortName+' '+fullPlaceName) && /occidental\s+mindoro/i.test(fullPlaceName);
+   const title=isSanJoseMindoro?'San_Jose,_Occidental_Mindoro':shortName.replaceAll(' ','_');
+   const wr=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title));
+   if(requestId!==placeInfoRequestId)return;
+   if(wr.ok){
+     const wd=await wr.json();
+     if(wd.extract){
+       description.textContent=wd.extract;
+       wikiFound=true;
+     }
+     if(wd.thumbnail&&wd.thumbnail.source){
+       photo.src=wd.thumbnail.source;
+       photo.alt='Wikipedia image of '+shortName;
+       credit.textContent='Photo: Wikipedia · '+(wd.title||shortName);
+     }
+   }
+ }catch(e){ /* Continue to the Commons image lookup below. */ }
+
+ // Search Wikimedia Commons for a photo matching the selected place.
+ // This also works when Wikipedia has no article for the selected location.
+ try{
+   const terms=`${shortName} ${fullPlaceName} Philippines`;
+   const params=new URLSearchParams({
+     action:'query',format:'json',origin:'*',
+     generator:'search',gsrnamespace:'6',gsrsearch:terms,gsrlimit:'8',
+     prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'1100'
+   });
+   const cr=await fetch('https://commons.wikimedia.org/w/api.php?'+params.toString());
+   if(requestId!==placeInfoRequestId)return;
+   if(cr.ok){
+     const cd=await cr.json();
+     const pages=Object.values(cd.query?.pages||{});
+     const wanted=(shortName+' '+fullPlaceName).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+     const candidates=pages.filter(p=>{
+       const info=p.imageinfo?.[0];
+       return info&&(info.thumburl||info.url)&&!/\.(svg|gif)$/i.test(info.url||'');
+     });
+     // Prefer a file whose title actually matches the selected destination.
+     const candidate=candidates.map(p=>{
+       const filename=p.title.replace(/^File:/,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ');
+       const score=wanted.reduce((n,w)=>n+(filename.includes(w)?1:0),0);
+       return {p,score};
+     }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score)[0]?.p;
+     if(candidate){
+       const info=candidate.imageinfo[0];
+       photo.src=info.thumburl||info.url;
+       photo.alt='Wikimedia Commons photo: '+candidate.title.replace(/^File:/,'');
+       const meta=info.extmetadata||{};
+       const artist=meta.Artist?.value?.replace(/<[^>]*>/g,'').trim();
+       const license=meta.LicenseShortName?.value;
+       credit.textContent='Photo: Wikimedia Commons · '+candidate.title.replace(/^File:/,'')+
+         (artist?' · '+artist:'')+(license?' · '+license:'');
+     }else if(!photo.src.includes('wikimedia.org')&&!wikiFound){
+       credit.textContent='No matching freely available photo was found. Try a more specific place name.';
+     }
+   }
+ }catch(e){
+   if(!photo.src.includes('wikimedia.org')&&!wikiFound)
+     credit.textContent='Photo search is temporarily unavailable.';
+ }
+
+ // Verified fallback image for the municipality of San Jose, Occidental Mindoro.
+ // This prevents an unrelated San Jose (e.g. California) result or an empty photo card.
+ if(requestId!==placeInfoRequestId)return;
+ if(/san\s+jose/i.test(shortName+' '+fullPlaceName) && /occidental\s+mindoro/i.test(fullPlaceName) && !photo.src.includes('wikimedia.org')){
+   photo.src='https://upload.wikimedia.org/wikipedia/commons/b/b6/San_Jose_Plaza_Arch.jpg';
+   photo.alt='Welcome arch at the municipal plaza of San Jose, Occidental Mindoro';
+   credit.textContent='Photo: San Jose Plaza Arch · Wikimedia Commons';
+ }
+
+ if(!wikiFound){
+   description.textContent='A detailed description is not available for this exact place yet. The location name and address above are based on the map search result. Try searching the official or commonly used name of the landmark for more information.';
+ }
+
+ // Nearby named places around the selected destination.
+ try{
+   const overpass='https://overpass-api.de/api/interpreter?data='+encodeURIComponent(
+     `[out:json][timeout:20];(node(around:1200,${item.lat},${item.lon})[name];way(around:1200,${item.lat},${item.lon})[name];relation(around:1200,${item.lat},${item.lon})[name];);out center 20;`
+   );
+   const nr=await fetch(overpass);
+   if(!nr.ok)throw new Error('Nearby lookup failed');
+   const nd=await nr.json();
+   const names=[...new Set((nd.elements||[])
+     .map(e=>e.tags&&e.tags.name)
+     .filter(Boolean)
+     .filter(n=>n.toLowerCase()!==shortName.toLowerCase()))].slice(0,10);
+   document.getElementById('nearbyList').innerHTML=names.length
+     ?names.map(n=>`<span class="nearby-chip">📌 ${escapeHTML(n)}</span>`).join('')
+     :'Nearby place data is not available for this area.';
+ }catch(e){
+   document.getElementById('nearbyList').textContent='Nearby place information is temporarily unavailable.';
+ }
+}
+document.addEventListener('error',e=>{if(e.target&&e.target.id==='placePhoto'){e.target.src='https://placehold.co/900x500/eaf2ff/244477?text=Photo+not+available';document.getElementById('placePhotoCredit').textContent='The photo could not be loaded. Please check your internet connection.';}},true);
+function calculateDistanceKm(lat1,lon1,lat2,lon2){const rad=x=>x*Math.PI/180;const dLat=rad(lat2-lat1),dLon=rad(lon2-lon1);const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));}
+function updateTravelCards(km,carMinutes){const speeds=[4.5,0,25,15];const labels=['Walking','Car','Tricycle','Bicycle'];const icons=['🚶','🚗','🛺','🚲'];document.getElementById('travelGrid').innerHTML=labels.map((label,i)=>{const mins=i===1?carMinutes:Math.max(1,Math.round((km/speeds[i])*60));return `<div class="travel-card"><span class="icon">${icons[i]}</span><small>${label}</small><b>${km.toFixed(1)} km</b><small>about ${mins} min</small></div>`}).join('');}
+
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.addEventListener('input',e=>{
+ if(e.target&&e.target.id==='destinationInput'){
+  clearTimeout(searchDebounce);
+  const q=e.target.value.trim();
+  if(q.length<3){document.getElementById('destinationSuggestions').hidden=true;return;}
+  searchDebounce=setTimeout(async()=>{
+   try{
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=ph&limit=5&q='+encodeURIComponent(q));
+    const arr=await r.json(),box=document.getElementById('destinationSuggestions');box.innerHTML='';
+    arr.forEach(item=>{const b=document.createElement('button');b.className='suggestion';b.type='button';b.textContent=item.display_name;b.onclick=()=>{box.hidden=true;chooseDestination(item);};box.appendChild(b);});
+    box.hidden=!arr.length;
+   }catch(_){}
+  },450);
+ }
+});
+
+</script>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="brand" href="#" onclick="showPage('home');return false;"><span class="brandmark">★</span><span>Lingua<em>Map</em></span></a>
+  <nav>
+   <a href="#" onclick="showPage('home');return false;" data-en="Home" data-tl="Tahanan">Home</a>
+   <a href="#" onclick="showPage('about');return false;" data-en="About" data-tl="Tungkol">About</a>
+   <a href="#features" onclick="showPage('home');setTimeout(()=>document.getElementById('features').scrollIntoView(),80)" data-en="Features" data-tl="Mga Tampok">Features</a>
+  </nav>
+  <div class="nav-actions">
+   <select id="topLanguage" aria-label="Website language" onchange="setLanguage(this.value)"><option value="tl">Tagalog</option><option value="ceb">Cebuano</option><option value="ilo">Ilocano</option><option value="hil">Hiligaynon</option><option value="war">Waray</option><option value="pag">Pangasinan</option><option value="bcl">Bicolano</option><option value="mrw">Maranao</option><option value="tsg">Tausug</option><option value="pam">Kapampangan</option><option value="en">English</option></select>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="hero-content">
+   <h1>Lingua<span>Map</span></h1>
+   <p class="tagline" data-en="Navigate Without Language Barriers" data-tl="Maglakbay Nang Walang Hadlang sa Wika">Navigate Without Language Barriers</p>
+   <button class="btn gold" onclick="showPage('languages')" data-en="▶ START" data-tl="▶ MAGSIMULA">▶ START</button>
+  </div>
+ </div>
+ <section class="section" id="features">
+  <div class="section-head"><h2 data-en="Explore the Philippines in your language" data-tl="Tuklasin ang Pilipinas gamit ang iyong wika">Explore the Philippines in your language</h2>
+   <p data-en="LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with." data-tl="Ang LinguaMap ay isang mungkahing website para sa pag-navigate na naglalayong tulungan ang mga gumagamit na maunawaan ang mga lugar at direksyon gamit ang wikang komportable silang gamitin.">LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.</p>
+  </div>
+  <div class="cards">
+   <article class="card"><div class="ico">📍</div><h3 data-en="Find Anywhere" data-tl="Maghanap ng Lugar">Find Anywhere</h3><p data-en="Discover destinations and get guidance to places you want to visit." data-tl="Tumuklas ng mga destinasyon at kumuha ng gabay papunta sa mga lugar na nais mong puntahan.">Discover destinations and get guidance to places you want to visit.</p></article>
+   <article class="card"><div class="ico">🌐</div><h3 data-en="Choose Your Language" data-tl="Pumili ng Iyong Wika">Choose Your Language</h3><p data-en="Select a language that helps you understand the website's instructions." data-tl="Pumili ng wikang makatutulong sa iyo upang maunawaan ang mga tagubilin sa website.">Select a language that helps you understand the website's instructions.</p></article>
+   <article class="card"><div class="ico">🤝</div><h3 data-en="Explore Together" data-tl="Sabay-sabay na Tumuklas">Explore Together</h3><p data-en="Promote a more welcoming and connected travel experience for everyone." data-tl="Itaguyod ang mas magiliw at mas konektadong karanasan sa paglalakbay para sa lahat.">Promote a more welcoming and connected travel experience for everyone.</p></article>
+  </div>
+ </section>
+</section>
+
+<section id="languages" class="page">
+ <div class="language-screen">
+  <div class="language-panel">
+   <h1 data-en="What language would you like to use?" data-tl="Anong wika ang nais mong gamitin?">What language would you like to use?</h1>
+   <p class="sub" data-en="Choose your preferred language to continue." data-tl="Piliin ang iyong gustong wika upang magpatuloy.">Choose your preferred language to continue.</p>
+   <div class="language-search-wrap">
+    <input id="languageSearch" type="search" placeholder="Search a language..." aria-label="Search languages" oninput="renderLanguageOptions()">
+   </div>
+   <div class="lang-grid" id="languageGrid"></div>
+   <div class="actions">
+    <button class="btn back" onclick="showPage('home')" data-en="← Back" data-tl="← Bumalik">← Back</button>
+    <button class="btn" onclick="continueToSearch()" data-en="Continue →" data-tl="Magpatuloy →">Continue →</button>
+   </div>
+   <p class="note" id="languageNote">Pumili ng wika upang makita ang website sa wikang iyon.</p>
+  </div>
+ </div>
+</section>
+
+
+<section id="search" class="page">
+ <div class="map-screen">
+  <div class="map-wrap">
+   <h1 data-map="title">Saan mo gustong pumunta?</h1>
+   <p class="map-sub" data-map="subtitle">I-search ang destinasyon sa Pilipinas. Gagamitin ang lokasyon ng iyong device para maipakita ang ruta.</p>
+   <form class="destination-form" onsubmit="searchDestination(event)">
+    <input id="destinationInput" type="search" autocomplete="off" placeholder="Ilagay ang lugar o destinasyon..." aria-label="Search destination">
+    <button class="btn" type="submit" data-map="search">Hanapin</button>
+    <div id="destinationSuggestions" class="suggestions" hidden></div>
+   </form>
+   <div class="map-tools">
+    <button type="button" onclick="locateMe()" data-map="locate">📍 Gamitin ang kasalukuyan kong lokasyon</button>
+    <button type="button" onclick="resetMap()" data-map="reset">I-reset ang mapa</button>
+    <span id="mapStatus" role="status" aria-live="polite">Handa nang maghanap ng destinasyon.</span>
+   </div>
+   <div id="map" aria-label="Mapa ng Pilipinas at ruta papunta sa napiling destinasyon"></div>
+   <div class="place-panel" id="placePanel" hidden>
+    <h2>📍 Place information</h2>
+    <div class="place-hero"><img id="placePhoto" alt="Photo of selected destination" src="" loading="lazy"/><small id="placePhotoCredit" class="photo-credit">Photo source will appear here.</small><div class="place-copy"><strong id="placeName"></strong><p id="placeAddress"></p><p id="placeDescription">Loading place information…</p></div></div>
+    <div class="distance-summary" id="distanceSummary" aria-live="polite">📍 I-enable ang location para makita kung gaano kalayo ang napiling lugar mula sa iyo.</div>
+    <div class="travel-grid" id="travelGrid"></div>
+    <h3 style="margin:0;padding:0 18px 10px;color:#092d72">🧭 Nearby places</h3><div class="nearby-list" id="nearbyList">Searching nearby places…</div>
+    <div class="place-note">Ang tuwid na layo ay kalkulasyon sa pagitan ng dalawang lokasyon; ang layo sa kalsada ay batay sa rutang nakuha sa map service. Maaaring magkaiba ang aktuwal na ruta at oras ng biyahe.</div>
+   </div>
+   <div class="map-bottom">
+    <div class="map-info"><h3 data-map="destination">Napiling destinasyon</h3><div id="destinationDetails">Wala pang napipiling lugar.</div></div>
+    <div class="map-info"><h3 data-map="directions">Mga direksyon</h3><ol id="directionsList"><li>Maghanap muna ng destinasyon.</li></ol></div>
+   </div>
+   <div class="actions">
+    <button class="btn back" onclick="showPage('languages')" data-map="changeLang">← Palitan ang wika</button>
+    <button class="btn" onclick="showPage('home')" data-map="home">Bumalik sa Home</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="about" class="page">
+ <div class="about-hero">
+  <h1 data-en="About LinguaMap" data-tl="Tungkol sa LinguaMap">About LinguaMap</h1>
+  <p data-en="A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive." data-tl="Isang konsepto ng navigation na gumagamit ng iba't ibang wika upang gawing mas madaling maunawaan at mas inklusibo ang pagtuklas ng mga lugar sa Pilipinas.">A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.</p>
+ </div>
+ <section class="section">
+  <div class="about-layout">
+   <div>
+    <h2 data-en="Our Purpose" data-tl="Aming Layunin">Our Purpose</h2>
+    <p class="copy" data-en="The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring." data-tl="Maraming wika ang ginagamit sa Pilipinas. May mga pagkakataong nahihirapan ang mga bisita at lokal na manlalakbay na unawain ang mga direksyon kapag ang impormasyon ay nakasulat sa wikang hindi nila alam. Layunin ng LinguaMap na mabawasan ang hadlang na ito sa pamamagitan ng pagbibigay sa mga gumagamit ng pagkakataong pumili ng wikang pamilyar sa kanila bago mag-explore.">The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.</p>
+   </div>
+   <div class="about-box">
+    <h2 data-en="Our Main Goals" data-tl="Pangunahing Layunin">Our Main Goals</h2>
+    <p class="copy" data-en="• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places." data-tl="• Gawing mas madaling maunawaan ang mga direksyon.<br>• Kilalanin ang pagkakaiba-iba ng mga wika sa Pilipinas.<br>• Tulungan ang mga gumagamit na maging mas kampante sa pagtuklas ng mga hindi pamilyar na lugar.">• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.</p>
+    <div class="pill-list"><span class="pill">Tagalog</span><span class="pill">Cebuano</span><span class="pill">Ilocano</span><span class="pill">Hiligaynon</span><span class="pill">Waray</span><span class="pill">and more</span></div>
+   </div>
+  </div>
+  <div class="actions" style="margin-top:35px"><button class="btn back" onclick="showPage('languages')" data-en="← Change Language" data-tl="← Palitan ang Wika">← Change Language</button><button class="btn" onclick="showPage('home')" data-en="Back to Home" data-tl="Bumalik sa Unang Pahina">Back to Home</button></div>
+ </section>
+</section>
+</main>
+<footer><span data-en="© 2026 LinguaMap · Navigate Without Language Barriers" data-tl="© 2026 LinguaMap · Maglakbay Nang Walang Hadlang sa Wika">© 2026 LinguaMap · Navigate Without Language Barriers</span></footer>
+
+<script>
+
+let currentLanguage = 'en';
+let chosenLanguage = 'tl';
+const languageChoices = [["tl", "Tagalog"], ["ceb", "Cebuano"], ["ilo", "Ilocano"], ["hil", "Hiligaynon"], ["war", "Waray"], ["pag", "Pangasinan"], ["bcl", "Bicolano"], ["mrw", "Maranao"], ["tsg", "Tausug"], ["pam", "Kapampangan"], ["en", "English"]];
+const translations = {"tl": {"Home": "Tahanan", "About": "Tungkol", "Features": "Mga Tampok", "Navigate Without Language Barriers": "Maglakbay Nang Walang Hadlang sa Wika", "▶ START": "▶ MAGSIMULA", "Explore the Philippines in your language": "Tuklasin ang Pilipinas gamit ang iyong wika", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "Ang LinguaMap ay isang mungkahing website para sa pag-navigate na tumutulong sa mga gumagamit na maunawaan ang mga lugar at direksyon sa wikang komportable silang gamitin.", "Find Anywhere": "Maghanap Kahit Saan", "Discover destinations and get guidance to places you want to visit.": "Tumuklas ng mga destinasyon at kumuha ng gabay papunta sa mga lugar na nais mong puntahan.", "Choose Your Language": "Pumili ng Iyong Wika", "Select a language that helps you understand the website's instructions.": "Pumili ng wikang makatutulong sa iyo upang maunawaan ang mga tagubilin sa website.", "Explore Together": "Sabay-sabay na Tumuklas", "Promote a more welcoming and connected travel experience for everyone.": "Itaguyod ang mas magiliw at mas konektadong karanasan sa paglalakbay para sa lahat.", "What language would you like to use?": "Anong wika ang nais mong gamitin?", "Choose your preferred language to continue.": "Piliin ang iyong gustong wika upang magpatuloy.", "← Back": "← Bumalik", "Continue →": "Magpatuloy →", "About LinguaMap": "Tungkol sa LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Isang konsepto ng navigation na gumagamit ng iba't ibang wika upang gawing mas madaling maunawaan at mas inklusibo ang pagtuklas ng mga lugar sa Pilipinas.", "Our Purpose": "Aming Layunin", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Maraming wika ang ginagamit sa Pilipinas. Minsan ay nahihirapan ang mga bisita at lokal na manlalakbay na unawain ang mga direksyon kapag hindi pamilyar sa kanila ang wikang ginamit. Layunin ng LinguaMap na mabawasan ang hadlang na ito sa pamamagitan ng pagpili ng wikang alam ng gumagamit.", "Our Main Goals": "Pangunahing Layunin", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Gawing mas madaling maunawaan ang mga direksyon.<br>• Kilalanin ang pagkakaiba-iba ng mga wika sa Pilipinas.<br>• Tulungan ang mga gumagamit na maging mas panatag sa pagtuklas ng mga hindi pamilyar na lugar.", "← Change Language": "← Palitan ang Wika", "Back to Home": "Bumalik sa Unang Pahina", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Maglakbay Nang Walang Hadlang sa Wika"}, "ceb": {"Home": "Balay", "About": "Mahitungod", "Features": "Mga Feature", "Navigate Without Language Barriers": "Pagbiyahe nga Walay Babag sa Pinulongan", "▶ START": "▶ SUGDI", "Explore the Philippines in your language": "Susihon ang Pilipinas gamit ang imong pinulongan", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "Ang LinguaMap usa ka gisugyot nga website sa pag-navigate nga motabang sa mga tawo nga masabtan ang mga lugar ug direksyon gamit ang pinulongan nga ilang nasabtan.", "Find Anywhere": "Pangitaa Bisan Asa", "Discover destinations and get guidance to places you want to visit.": "Pangitaa ang mga destinasyon ug kuhaa ang giya paingon sa mga lugar nga gusto nimong adtoon.", "Choose Your Language": "Pilia ang Imong Pinulongan", "Select a language that helps you understand the website's instructions.": "Pilia ang pinulongan nga makatabang kanimo sa pagsabot sa mga instruksyon sa website.", "Explore Together": "Mag-usisa Uban", "Promote a more welcoming and connected travel experience for everyone.": "Pauswagon ang mas maabiabihon ug konektadong kasinatian sa pagbiyahe alang sa tanan.", "What language would you like to use?": "Unsa nga pinulongan ang gusto nimong gamiton?", "Choose your preferred language to continue.": "Pilia ang imong gustong pinulongan aron mopadayon.", "← Back": "← Balik", "Continue →": "Padayon →", "About LinguaMap": "Mahitungod sa LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Usa kini ka konsepto sa nabigasyon nga naggamit sa lain-laing pinulongan aron mas sayon sabton ang pagsuroy sa mga lugar sa Pilipinas ug maapil ang tanan.", "Our Purpose": "Among Katuyoan", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Daghang pinulongan ang gigamit sa Pilipinas. Usahay maglisod ang mga bisita ug lokal nga magpapanaw sa pagsabot sa direksyon kon dili nila kaila ang pinulongan. Tumong sa LinguaMap nga pakunhuran kini nga babag pinaagi sa pagtugot sa mga tiggamit nga mopili sa pinulongang ilang nasabtan.", "Our Main Goals": "Among Pangunang mga Tumong", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Himong mas sayon sabton ang mga direksyon.<br>• Ilhaon ang nagkalain-laing pinulongan sa Pilipinas.<br>• Tabangan ang mga tiggamit nga mas masaligon sa pagsuroy sa wala pa mailhing mga lugar.", "← Change Language": "← Ilisi ang Pinulongan", "Back to Home": "Balik sa Unang Panid", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Pagbiyahe nga Walay Babag sa Pinulongan"}, "ilo": {"Home": "Pagtaengan", "About": "Maipanggep", "Features": "Dagiti Tampok", "Navigate Without Language Barriers": "Agbiahe nga Awan Pungtot ti Pagsasao", "▶ START": "▶ RUGIAN", "Explore the Philippines in your language": "Sukisokem ti Filipinas iti pagsasaom", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "Ti LinguaMap ket maysa a website a mangtulong kadagiti agus-usar a makaawat kadagiti lugar ken direksion babaen iti pagsasao a pamilyar kadakuada.", "Find Anywhere": "Biroken iti Sadinoman", "Discover destinations and get guidance to places you want to visit.": "Diskubriem dagiti papanan ken alaem ti panangiturong kadagiti lugar a kayatmo a papanan.", "Choose Your Language": "Pilien ti Pagsasaom", "Select a language that helps you understand the website's instructions.": "Pilien ti pagsasao a makatulong kenka a makaawat kadagiti bilin ti website.", "Explore Together": "Agsukisok a Kaduwa", "Promote a more welcoming and connected travel experience for everyone.": "Pasantakem ti nasaysayaat ken naurnos a panagbiahe para iti amin.", "What language would you like to use?": "Ania a pagsasao ti kayatmo nga usaren?", "Choose your preferred language to continue.": "Pilien ti kayatmo a pagsasao tapno agtultuloy.", "← Back": "← Agsubli", "Continue →": "Agtultuloy →", "About LinguaMap": "Maipanggep iti LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Maysa a konsepto ti nabigasion a mangusar kadagiti nadumaduma a pagsasao tapno nalaklaka a maawatan ti panagsukisok kadagiti lugar iti Filipinas.", "Our Purpose": "Panggepmi", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Adu dagiti pagsasao iti Filipinas. No dadduma narigat kadagiti bisita ken agbiahe a makaawat kadagiti direksion no saan a pamilyar ti pagsasao. Kayat ti LinguaMap a pabassiten daytoy a lapped babaen iti panagpili ti agus-usar iti pamilyar a pagsasao.", "Our Main Goals": "Dagiti Pangunahing Panggep", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Pagbalinen a nalaka a maawatan dagiti direksion.<br>• Bigbigen ti kinadumaduma dagiti pagsasao iti Filipinas.<br>• Tulongan dagiti agus-usar nga agbalin a natalged iti panagsukisok kadagiti saan a pamilyar a lugar.", "← Change Language": "← Sukatan ti Pagsasao", "Back to Home": "Agsubli iti Pagtaengan", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Agbiahe nga Awan Pungtot ti Pagsasao"}, "hil": {"Home": "Balay", "About": "Parte", "Features": "Mga Tampok", "Navigate Without Language Barriers": "Magbiyahe nga Wala sing Babag sa Lengguwahe", "▶ START": "▶ SUGDI", "Explore the Philippines in your language": "Usisaa ang Pilipinas sa imo nga lengguwahe", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "Ang LinguaMap isa ka ginapanugyan nga website para sa nabigasyon nga nagabulig sa mga tawo nga mahangpan ang mga lugar kag direksyon paagi sa lengguwahe nga komportable sila.", "Find Anywhere": "Pangitaa Bisan Diin", "Discover destinations and get guidance to places you want to visit.": "Diskubreha ang mga destinasyon kag kuhaa ang giya pakadto sa mga lugar nga gusto mo kadtuan.", "Choose Your Language": "Pilia ang Imo nga Lengguwahe", "Select a language that helps you understand the website's instructions.": "Pilia ang lengguwahe nga makabulig sa imo nga mahangpan ang mga panudlo sang website.", "Explore Together": "Mag-usisa nga Mag-upod", "Promote a more welcoming and connected travel experience for everyone.": "Palambuon ang mas mahigalaon kag konektado nga eksperyensya sa pagbiyahe para sa tanan.", "What language would you like to use?": "Ano nga lengguwahe ang gusto mo gamiton?", "Choose your preferred language to continue.": "Pilia ang imo gusto nga lengguwahe agod makapadayon.", "← Back": "← Balik", "Continue →": "Padayon →", "About LinguaMap": "Parte sa LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Isa ka konsepto sang nabigasyon nga nagagamit sang nagkalain-lain nga lengguwahe agod mas mahapos mahangpan ang pag-usisa sang mga lugar sa Pilipinas kag mas maapil ang tanan.", "Our Purpose": "Amon Katuyuan", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Madamo nga lengguwahe ang ginagamit sa Pilipinas. May mga bisita kag manugbiyahe nga mabudlayan mahangpan ang direksyon kon indi nila kilala ang lengguwahe. Ginatinguhaan sang LinguaMap nga mapakunhod ini nga babag paagi sa pagpili sang pamilyar nga lengguwahe.", "Our Main Goals": "Amon Panguna nga mga Katuyuan", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Himuon nga mas mahapos mahangpan ang mga direksyon.<br>• Kilalahon ang pagkalain-lain sang mga lengguwahe sa Pilipinas.<br>• Buligan ang mga tawo nga mangin mas masaligon sa pag-usisa sang indi pamilyar nga mga lugar.", "← Change Language": "← Ilisan ang Lengguwahe", "Back to Home": "Balik sa Panimalay", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Magbiyahe nga Wala sing Babag sa Lengguwahe"}, "war": {"Home": "Balay", "About": "Mahitungod", "Features": "Mga Bahin", "Navigate Without Language Barriers": "Pagbiyahe nga Waray Babag ha Pinulongan", "▶ START": "▶ UMPIHI", "Explore the Philippines in your language": "Usisaa an Pilipinas ha imo pinulongan", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "An LinguaMap usa nga ginsusugyot nga website ha nabigasyon nga nabulig ha mga tawo nga makasabot han mga lugar ngan direksyon gamit an pinulongan nga ira nasasabtan.", "Find Anywhere": "Pamiling ha Bisan Diin", "Discover destinations and get guidance to places you want to visit.": "Diskobrehi an mga destinasyon ngan kuhaa an giya ngadto ha mga lugar nga karuyag mo kadtoan.", "Choose Your Language": "Pilia an Imo Pinulongan", "Select a language that helps you understand the website's instructions.": "Pilia an pinulongan nga mabulig ha imo pagsabot han mga instruksyon han website.", "Explore Together": "Mag-usisa nga Magkaupod", "Promote a more welcoming and connected travel experience for everyone.": "Pauswagon an mas maabiabihon ngan konektado nga eksperyensya ha pagbiyahe para ha ngatanan.", "What language would you like to use?": "Ano nga pinulongan an karuyag mo gamiton?", "Choose your preferred language to continue.": "Pilia an imo karuyag nga pinulongan basi magpadayon.", "← Back": "← Balik", "Continue →": "Padayon →", "About LinguaMap": "Mahitungod han LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Usa nga konsepto han nabigasyon nga nagamit hin iba-iba nga pinulongan basi mas masayon masabtan an pagsuroy ha mga lugar ha Pilipinas ngan maapil an ngatanan.", "Our Purpose": "Amon Katuyoan", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Damo nga pinulongan an ginagamit ha Pilipinas. Usahay nakukurian an mga bisita ngan magbururuto ha pagsabot han direksyon kon diri nira kilala an pinulongan. Karuyag han LinguaMap nga pakunhuran ini nga ulang pinaagi ha pagpili han pamilyar nga pinulongan.", "Our Main Goals": "Amon Panguna nga mga Tumong", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Himuon nga mas masayon masabtan an mga direksyon.<br>• Kilalahon an pagkadirudilain han mga pinulongan ha Pilipinas.<br>• Buligan an mga tawo nga magin mas kompyansa ha pagsuroy ha diri pamilyar nga mga lugar.", "← Change Language": "← Ilisi an Pinulongan", "Back to Home": "Balik ha Balay", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Pagbiyahe nga Waray Babag ha Pinulongan"}, "pag": {"Home": "Abung", "About": "Manga amta", "Features": "Saray Tampok", "Navigate Without Language Barriers": "Manlapud a Anggapoy Sagabal ed Salita", "▶ START": "▶ ONLA", "Explore the Philippines in your language": "Sukisoken so Pilipinas ed salitam", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "Say LinguaMap et saray plano a website ya mangiter ed tulong pian natalosan iray lugar tan dalan gamit so salita ya amta na saray gagamit.", "Find Anywhere": "Saliksiken ed Antoy Lugar", "Discover destinations and get guidance to places you want to visit.": "Amtaen iray papanan tan alilen so giya ed lugar ya labay mon papanan.", "Choose Your Language": "Pilien so Salitam", "Select a language that helps you understand the website's instructions.": "Pilien so salita ya makatulong ed sikayo pian natalosan iray bilin na website.", "Explore Together": "Mag-usisa a Magkakuyog", "Promote a more welcoming and connected travel experience for everyone.": "Pasantaken so maabig tan magkakonekta a panagbiyahe para ed amin.", "What language would you like to use?": "Anto a salita so labay mon usaren?", "Choose your preferred language to continue.": "Pilien so labay mon salita pian ontuloy.", "← Back": "← Sempit", "Continue →": "Ontuloy →", "About LinguaMap": "Manga amta ed LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Saray ideya na nabigasyon ya mangusar na dakel a salita pian mas natalosan so panagsaliksik ed saray lugar ed Pilipinas tan maibilang so amin.", "Our Purpose": "Saray Layunin Mi", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Adu so salita ed Pilipinas. No maminsan, narigatan iray bisita tan manlalakbay a natalosan iray dalan no salita ya aliwan da amta so usaren. Labay na LinguaMap a pabawasan itan a sagabal pian makapili iray gagamit na amta da a salita.", "Our Main Goals": "Saray Pangunahing Layunin", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Gawen a mas natalosan iray bilin ed dalan.<br>• Kilalanen so kaaduan na saray salita ed Pilipinas.<br>• Tulongan iray gagamit a mas maniwala ed sarili ra no managsaliksik ed aliwa ra amta a lugar.", "← Change Language": "← Balbaliwan so Salita", "Back to Home": "Onsemper ed Abung", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Manlapud a Anggapoy Sagabal ed Salita"}, "bcl": {"Home": "Harong", "About": "Manungod", "Features": "Mga Tampok", "Navigate Without Language Barriers": "Maglayag na Mayo nin Harang sa Tataramon", "▶ START": "▶ MAGPUON", "Explore the Philippines in your language": "Usisahon an Pilipinas gamit an saimong tataramon", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "An LinguaMap sarong ginapanukalang website para sa nabigasyon na nagtatao nin tabang sa mga tawo na masabutan an mga lugar asin direksyon gamit an tataramon na aram ninda.", "Find Anywhere": "Maghanap Bisan Sain", "Discover destinations and get guidance to places you want to visit.": "Diskubrehon an mga destinasyon asin makakua nin giya pasiring sa mga lugar na gusto mong kadtuan.", "Choose Your Language": "Pilia an Saimong Tataramon", "Select a language that helps you understand the website's instructions.": "Pilia an tataramon na makakatabang saimo na masabutan an mga instruksiyon kan website.", "Explore Together": "Mag-usisa nin Magkairiba", "Promote a more welcoming and connected travel experience for everyone.": "Paoswagon an mas maabiabihon asin konektadong eksperyensya sa pagbyahe para sa gabos.", "What language would you like to use?": "Anong tataramon an gusto mong gamiton?", "Choose your preferred language to continue.": "Pilia an gusto mong tataramon tanganing magpadagos.", "← Back": "← Balik", "Continue →": "Padagos →", "About LinguaMap": "Manungod sa LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Sarong konsepto nin nabigasyon na gumagamit nin magkalaen-laen na tataramon tanganing mas madaling masabutan an pag-usisa sa mga lugar sa Pilipinas asin maapil an gabos.", "Our Purpose": "Samong Katuyuhan", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Dakul na tataramon an ginagamit sa Pilipinas. May mga bisita asin manlalakbay na nahihirapang masabutan an direksyon kun an tataramon na ginamit dai ninda aram. Katuyuhan kan LinguaMap na bawasan an harang na ini paagi sa pagpili nin pamilyar na tataramon.", "Our Main Goals": "Samong Panginot na mga Katuyuhan", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Gawing mas madaling masabutan an mga direksyon.<br>• Kilalahon an pagkalaen-laen kan mga tataramon sa Pilipinas.<br>• Tabangan an mga tawo na magin mas kumpiyansa sa pag-usisa nin mga lugar na dai pamilyar.", "← Change Language": "← Ilisi an Tataramon", "Back to Home": "Balik sa Harong", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Maglayag na Mayo nin Harang sa Tataramon"}, "mrw": {"Home": "Walai", "About": "Tegkaiya", "Features": "Mga Gamit", "Navigate Without Language Barriers": "Paglakaw a Da Ika-Sagabal sa Basa", "▶ START": "▶ PANGUNAI", "Explore the Philippines in your language": "Pekilala i Pilipinas sa basa niyo", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "So LinguaMap na website a ginawa ko konsepto o navigation a makadtabang ko mga tao sa pag-intindi ko mga lugar ago direksyon sa basa a katawan iran.", "Find Anywhere": "Pekasowa So Lugar", "Discover destinations and get guidance to places you want to visit.": "Pekilala so mga lugar ago makakua ko giya sa lugar a piyakadtowan niyo.", "Choose Your Language": "Pilia So Basa Niyo", "Select a language that helps you understand the website's instructions.": "Pilia so basa a makadtabang ko inyo sa pag-intindi ko mga instruction sa website.", "Explore Together": "Pekasowa a Dagan", "Promote a more welcoming and connected travel experience for everyone.": "Pekalambo so mas maayad ago magkakaugnay a kasinatian sa pagbiyahe para ko langon.", "What language would you like to use?": "Antona a basa so kabayaan niyo a gamiton?", "Choose your preferred language to continue.": "Pilia so basa a kabayaan niyo para makapadayun.", "← Back": "← Balik", "Continue →": "Padayon →", "About LinguaMap": "Tegkaiya sa LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Konsepto o navigation a gagamit ko mga basa a makapadali sa pag-intindi ko paglibot sa mga lugar sa Pilipinas para ko langon.", "Our Purpose": "So Kapakay", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Madakel a basa so ginagamit sa Pilipinas. Minsan malisod ko mga bisita ago manlalakbay a makaintindi ko direksyon ko basa a di iran katawan. So LinguaMap na kabayaan a mapababa so sagabal a ini pinaagi sa pagpili ko basa a katawan iran.", "Our Main Goals": "Mga Pangunai a Kapakay", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Gawing mas madali a intindihan so mga direksyon.<br>• Kilalanon so kadakelan ko mga basa sa Pilipinas.<br>• Tabangan so mga gagamit a mas makasiguro sa paglibot ko mga lugar a di iran katawan.", "← Change Language": "← Ilisi So Basa", "Back to Home": "Balik sa Walai", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Paglakaw a Da Ika-Sagabal sa Basa"}, "tsg": {"Home": "Lamin", "About": "Mahitungod", "Features": "Mga Bahin", "Navigate Without Language Barriers": "Pagbiyahe nga Way Babag ha Bahasa", "▶ START": "▶ MAGSUROG", "Explore the Philippines in your language": "Suklaya an Pilipinas ha imu bahasa", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "An LinguaMap usa ka website nga ginapanukala para makabulig ha mga tao nga makasabot han mga lugar ngan direksyon pinaagi han bahasa nga aram nira.", "Find Anywhere": "Pangita ha Bisan Diin", "Discover destinations and get guidance to places you want to visit.": "Kitaa an mga destinasyon ngan kuhaa an giya pakadto ha mga lugar nga karuyag mo adtoon.", "Choose Your Language": "Pilia an Imu Bahasa", "Select a language that helps you understand the website's instructions.": "Pilia an bahasa nga makabulig ha imu pagsabot han mga instruksyon han website.", "Explore Together": "Suklay Uban", "Promote a more welcoming and connected travel experience for everyone.": "Palambuon an mas maabiabihon ngan konektado nga pagbiyahe para ha tanan.", "What language would you like to use?": "Unu nga bahasa an karuyag mu gamiton?", "Choose your preferred language to continue.": "Pilia an bahasa nga karuyag mu basi magpadayon.", "← Back": "← Balik", "Continue →": "Padayon →", "About LinguaMap": "Mahitungod ha LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Usa ka konsepto han nabigasyon nga nagamit hin iba-iba nga bahasa basi mas masayon masabtan an pagsuroy ha mga lugar ha Pilipinas ngan maapil an tanan.", "Our Purpose": "Amon Katuyuan", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Damo nga bahasa an ginagamit ha Pilipinas. Usahay makuri para ha mga bisita ngan magpapanaw an pagsabot han direksyon kon diri nira aram an bahasa. Karuyag han LinguaMap nga pakunhuran ini nga babag pinaagi ha pagpili han bahasa nga pamilyar ha ira.", "Our Main Goals": "Amon Panguna nga mga Katuyuan", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Himuon nga mas masayon sabton an mga direksyon.<br>• Kilalahon an kadaiyahan han mga bahasa ha Pilipinas.<br>• Buligan an mga tawo nga mas masarig ha pagsuroy ha diri pamilyar nga mga lugar.", "← Change Language": "← Ilisi an Bahasa", "Back to Home": "Balik ha Lamin", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Pagbiyahe nga Way Babag ha Bahasa"}, "pam": {"Home": "Bale", "About": "Ing Tungkul", "Features": "Deng Katangian", "Navigate Without Language Barriers": "Maglakbe a Aliyang Sagabal ing Amanu", "▶ START": "▶ PASIMUNA", "Explore the Philippines in your language": "Lalakad king Filipinas gamit ing amanu mu", "LinguaMap is a proposed language-friendly navigation website that aims to help users understand places and directions using a language they are comfortable with.": "Ing LinguaMap metung yang panukalang website para king nabigasyon a makatuknang kareng gagamit king pamagsabot kareng lugar ampong direksyun gamit ing amanu a komportable la.", "Find Anywhere": "Makasumpung Nung Ninu", "Discover destinations and get guidance to places you want to visit.": "Tuklasan deng destinasyon at tanggapan ing gabay papunta kareng lugár a buri mung bisitán.", "Choose Your Language": "Pilian Me Ing Amanu Mu", "Select a language that helps you understand the website's instructions.": "Pilian me ing amanu a makatulong keka king pamagsabot kareng bilin ning website.", "Explore Together": "Maki-usisa Kasanting", "Promote a more welcoming and connected travel experience for everyone.": "Palaguin ing mas malugod at magkakakonekta a karanasan king pamaglakbe para kareng sabla.", "What language would you like to use?": "Nanu pang amanu ing buri mung gamitan?", "Choose your preferred language to continue.": "Pilian me ing amanu mung buri ban magpatuluy.", "← Back": "← Muli", "Continue →": "Magpatuluy →", "About LinguaMap": "Ing Tungkul king LinguaMap", "A language-friendly navigation concept designed to make exploring places in the Philippines easier to understand and more inclusive.": "Metung yang konsepto ning nabigasyon a gagamit kareng aliwang amanu ban mas madaling asabtan ing pamag-usisa kareng lugar king Filipinas at mas makasali ing sabla.", "Our Purpose": "Ing Layunin Mi", "The Philippines is home to many languages. Visitors and local travelers may sometimes find it difficult to understand directions when information is presented in a language they do not know. LinguaMap aims to reduce this language barrier by allowing users to choose a familiar language before exploring.": "Marakal a amanu ing gagamitan king Filipinas. Minsan, marok ya kareng bisita at manlalakbe ing pagsabot kareng direksyun nung e da balu ing amanu. Layunin ning LinguaMap ing pababasan ya ing sagabal a ini king pamamilian da reng gagamit king amanu a balu da.", "Our Main Goals": "Deng Pangunahing Layunin", "• Make navigation instructions easier to understand.<br>• Recognize the linguistic diversity of the Philippines.<br>• Help users feel more confident when exploring unfamiliar places.": "• Gawan a mas madaling asabtan deng direksyun.<br>• Kilalanan ing aliwang amanu king Filipinas.<br>• Tabangan deng gagamit ban mas makasiguru la king pamag-usisa kareng e da balu a lugar.", "← Change Language": "← Palitan Ing Amanu", "Back to Home": "Muli king Bale", "© 2026 LinguaMap · Navigate Without Language Barriers": "© 2026 LinguaMap · Maglakbe a Aliyang Sagabal ing Amanu"}};
+const languageNames = Object.fromEntries(languageChoices.map(([code,name])=>[code,name]));
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='languages') renderLanguageOptions();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function setLanguage(lang){
+ if(!languageNames[lang]) lang='en';
+ currentLanguage=lang; chosenLanguage=lang;
+ document.documentElement.lang=lang==='tl'?'fil':lang;
+ const dict=translations[lang]||{};
+ document.querySelectorAll('[data-en]').forEach(el=>{
+   const source=el.getAttribute('data-en');
+   el.innerHTML=(lang==='en'?source:(dict[source]||source));
+ });
+ const selector=document.getElementById('topLanguage');
+ if(selector) selector.value=lang;
+ const note=document.getElementById('languageNote');
+ if(note){
+   const notes={
+    tl:'Pinili mo ang Tagalog. Nakasalin na sa Tagalog ang mga pahina ng website.',
+    ceb:'Napili ang Cebuano. Maaari mong palitan ang wika anumang oras.',
+    ilo:'Napili ti Ilokano. Mabalinmo a baliwan ti pagsasao iti aniaman a tiempo.',
+    hil:'Napili ang Hiligaynon. Mahimo mo nga ilisan ang lengguwahe bisan san-o.',
+    war:'Napili mo an Waray. Mahimo mo pag-ilisan an pinulongan bisan san-o.',
+    pag:'Napili so Pangasinan. Mabalin mon balbaliwan so salita no kaipa.',
+    bcl:'Napili mo an Bikol. Pwede mong ilisi an tataramon sa ano man na oras.',
+    mrw:'Napili so Meranaw. Mabaloy a ilisan so basa sa kapipiya.',
+    tsg:'Napili na imu Bahasa Tausug. Malingkat mu ilisan an bahasa ha bisan unu oras.',
+    pam:'Napili me ing Kapampangan. Malyari mung palitan ing amanu anyang oras.',
+    en:'English selected. You can change the language at any time.'
+   };
+   note.textContent=notes[lang]||'Language selected.';
+ }
+}
+function renderLanguageOptions(){
+ const grid=document.getElementById('languageGrid');
+ if(!grid) return;
+ grid.innerHTML=languageChoices.map(([code,name])=>
+  `<button class="lang-option ${chosenLanguage===code?'selected':''}" type="button" onclick="selectLanguage('${code}',this)">${name}<small>${chosenLanguage===code?'Selected':'Select language'}</small></button>`
+ ).join('');
+}
+function selectLanguage(lang,button){
+ chosenLanguage=lang;
+ document.querySelectorAll('.lang-option').forEach(b=>b.classList.remove('selected'));
+ button.classList.add('selected');
+ const note=document.getElementById('languageNote');
+ if(note) note.textContent=lang==='tl'?'Pinili mo ang Tagalog. Pindutin ang Magpatuloy.':lang==='en'?'English selected. Press Continue.':'Language selected. Press Continue to view the translated interface.';
+}
+function continueToAbout(){
+ setLanguage(chosenLanguage);
+ showPage('about');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ setLanguage('en');
+ renderLanguageOptions();
+});
+
+// Map and destination functions are defined in the first script block.
+</script>
+</body>
+</html>
